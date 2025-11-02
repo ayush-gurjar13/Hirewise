@@ -1,0 +1,528 @@
+.multi-step-form {
+  max-width: 1200px; /* Increased from 1000px */
+  margin: 1rem auto; /* Reduced from 2rem */
+  padding: 1rem 0.8rem; /* Reduced from 2rem 1.5rem */
+  background: #fdfdfd;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10); /* Slightly lighter shadow */
+  border: 1px solid #e0e0e0;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem; /* Reduced from 2.5rem */
+  padding-bottom: 1rem; /* Reduced from 2rem */
+  border-bottom: 2px solid #f0f0f0; /* Thicker, softer border */
+}
+
+.university-logo {
+  background: #004c8f; /* Deep blue */
+  color: white;
+  width: 50px; /* Slightly larger logo */
+  height: 50px;
+  border-radius: 12px; /* More rounded logo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem; /* Larger font for 'B' */
+  font-weight: 800; /* Bolder font */
+  margin-right: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 76, 143, 0.3); /* Subtle shadow for logo */
+}
+
+.university-info {
+  text-align: left;
+}
+
+.university-name {
+  font-size: 1.6rem; /* Larger font */
+  font-weight: 700;
+  color: #1a2c47; /* Darker text */
+  margin-bottom: 0.3rem;
+}
+
+.recruitment-text {
+  font-size: 1rem;
+  color: #6a7c93; /* Muted text */
+  font-weight: 500;
+}
+
+.form-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Align steps to top */
+  margin-bottom: 1.2rem; /* Reduced from 2.5rem */
+  position: relative;
+  background-color: transparent;
+  padding: 0 0.1rem; /* Reduced horizontal padding */
+  box-shadow: none;
+  flex-wrap: wrap;
+}
+
+.form-progress::before {
+  content: '';
+  position: absolute;
+  top: 30px; /* Align with step number center */
+  left: 0;
+  right: 0;
+  height: 3px; /* Thicker line */
+  background: #e0e0e0; /* Light gray line */
+  z-index: 1;
+}
+
+.step {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  padding: 0 0.02rem; /* Minimal padding between steps */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0; /* Allow flex item to shrink below content size */
+}
+
+.step-number {
+  width: 50px; /* Larger step number circle */
+  height: 50px;
+  border-radius: 50%;
+  background: #cbd3da; /* Light gray for inactive */
+  color: #ffffff; /* White number */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem; /* More space below number */
+  font-weight: bold;
+  transition: all 0.4s ease; /* Smoother transitions */
+  border: 3px solid #cbd3da; /* Thicker border */
+  font-size: 1.3rem; /* Larger font for number */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.step.active .step-number {
+  background: #007bff; /* Vibrant blue for active */
+  border-color: #007bff;
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.step.completed .step-number {
+  background: #28a745; /* Professional green for completed */
+  border-color: #28a745;
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.step-name {
+  font-size: 0.75rem; /* Even smaller font for names */
+  font-weight: 700;
+  color: #6a7c93;
+  margin-top: 0.3rem; /* Reduced margin-top */
+  letter-spacing: -0.2px; /* Slightly negative letter spacing */
+  text-align: center;
+}
+
+.step.active .step-name {
+  color: #1a2c47; /* Dark text for active */
+}
+
+.step.completed .step-name {
+  color: #28a745; /* Green for completed */
+}
+
+.checkmark {
+  margin-left: 0.3rem;
+  color: #28a745; /* Green checkmark */
+  font-weight: bold;
+  font-size: 1.3rem; /* Larger checkmark */
+}
+
+.form-content {
+  padding: 1rem 0.5rem; /* Reduced from 2rem 1rem */
+  background: #ffffff;
+  border-radius: 12px;
+  min-height: 250px; /* Reduced from 450px */
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Form field styles consistent with Auth.css */
+.form-field {
+  margin-bottom: 1rem; /* Reduced from 2rem */
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.4rem; /* Reduced from 0.8rem */
+  color: #333; /* Darker label text */
+  font-weight: 600;
+  font-size: 1.08rem; /* Slightly larger than before */
+}
+
+.form-field select,
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="email"],
+.form-field input[type="tel"],
+.form-field input[type="date"], /* Added date type */
+.form-field input[type="file"],
+.form-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem; /* Reduced from 1rem 1.2rem */
+  border: 1px solid #c8d1da; /* Softer, slightly darker border */
+  border-radius: 10px; /* More rounded input fields */
+  font-size: 1.05rem; /* Slightly larger than before */
+  color: #333;
+  background-color: #f8f9fa; /* Very light gray background */
+  transition: all 0.3s ease;
+}
+
+.form-field select:focus,
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #007bff; /* Primary blue on focus */
+  box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.2); /* Softer blue glow */
+  background-color: #ffffff;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1rem; /* Reduced from 2rem */
+  margin-top: 0.4rem; /* Reduced from 0.8rem */
+  align-items: center;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #444; /* Darker radio label text */
+  font-weight: normal;
+  font-size: 1.05rem; /* Slightly larger than before */
+}
+
+.radio-group input[type="radio"] {
+  width: auto;
+  margin-right: 0.6rem;
+  accent-color: #007bff; /* Vibrant blue for radio button */
+  transform: scale(1.2); /* Slightly larger radio buttons */
+}
+
+/* Button styles */
+.form-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 1.2rem; /* Reduced from 3rem */
+  width: 100%;
+}
+
+/* For steps with three buttons: Previous (left), Save & Exit (center), Next/Submit (right) */
+.form-buttons > div {
+  flex: 1;
+}
+
+/* For the first step: Save & Exit and Next both right-aligned */
+.position-selection-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 1.1rem 2.5rem; /* Larger buttons */
+  border: none;
+  border-radius: 10px; /* More rounded buttons */
+  font-size: 1.1rem;
+  font-weight: 700; /* Bolder button text */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-transform: uppercase; /* Uppercase text */
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #007bff, #004c8f); /* More distinct blue gradient */
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4); /* Stronger shadow */
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #004c8f, #007bff); /* Reverse gradient on hover */
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.5);
+  transform: translateY(-3px); /* More pronounced lift */
+}
+
+.btn-secondary {
+  background: #6c757d; /* Standard gray */
+  color: white;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.25);
+}
+
+.btn-secondary:hover {
+  background: #5a6268; /* Darker gray */
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.35);
+  transform: translateY(-2px);
+}
+
+.form-bottom-buttons {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1.2rem; /* Reduced from 2.5rem */
+}
+
+.save-exit-btn {
+  background: #f0f0f0; /* Lighter gray for save & exit */
+  color: #333;
+  padding: 0.8rem 1.5rem; /* Slightly smaller padding for save & exit */
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.save-exit-btn:hover {
+  background: #e0e0e0; /* Darker on hover */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+/* Global styles (from previous version, ensuring consistency) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f7fa; /* Light background for the entire page */
+}
+
+h2 {
+  color: #1a2c47;
+  font-size: 1.8rem; /* Slightly larger than before */
+  font-weight: 700;
+  margin-bottom: 1rem; /* Reduced from 2rem */
+  text-align: center;
+}
+
+.error {
+  color: #e53935; /* Error red */
+  font-size: 0.95rem; /* Slightly larger than before */
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+small {
+  color: #6a7c93;
+  font-size: 0.95rem; /* Slightly larger than before */
+}
+
+h3.degree-section-title {
+  font-size: 1.3rem; /* Slightly larger than before */
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 1rem; /* Reduced from 2rem */
+  margin-bottom: 0.7rem; /* Reduced from 1.5rem */
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.4rem; /* Reduced from 0.8rem */
+}
+
+.degree-fields-row {
+  display: flex;
+  flex-wrap: wrap; /* Allow fields to wrap to the next line */
+  gap: 1.5rem; /* Space between input fields */
+  margin-bottom: 2rem; /* Space below each row of degree fields */
+}
+
+.degree-fields-row .form-field {
+  flex: 1 1 28%; /* Adjust basis to fit 3 items per row, allowing some flexibility */
+  min-width: 180px; /* Minimum width for input fields */
+  margin-bottom: 0; /* Remove default margin-bottom from form-field */
+}
+
+/* Adjustments for smaller screens */
+@media (max-width: 1024px) {
+  .multi-step-form {
+    max-width: 95%;
+  }
+
+  .degree-fields-row .form-field {
+    flex-basis: 45%; /* Allow 2 items per row on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .multi-step-form {
+    padding: 1.5rem 1rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  h3.degree-section-title {
+    font-size: 1.8rem;
+  }
+
+  .degree-fields-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .degree-fields-row .form-field {
+    flex-basis: 100%; /* Stack items vertically on mobile */
+    min-width: unset; /* Remove min-width to allow full flexibility */
+  }
+
+  .form-progress {
+    margin-bottom: 1.5rem; /* Even further reduced bottom margin on smaller screens */
+    justify-content: center;
+    gap: 0.6rem; /* Reduced gap */
+  }
+
+  .step {
+    padding: 0; /* Remove all padding for very small screens */
+    flex-basis: 31%; /* Adjusted flex-basis for 3 items on a line */
+  }
+
+  .step-number {
+    width: 30px; /* Even smaller step number circle */
+    height: 30px;
+    font-size: 0.9rem; /* Even smaller font for number */
+    margin-bottom: 0.3rem; /* Reduced space below number */
+  }
+
+  .step-name {
+    font-size: 0.65rem; /* Even smaller font for names */
+    letter-spacing: -0.5px; /* More negative letter spacing */
+  }
+
+  .checkmark {
+    font-size: 1.1rem; /* Smaller checkmark */
+  }
+}
+
+@media (max-width: 480px) {
+  .multi-step-form {
+    padding: 1.5rem 0.8rem; /* Even smaller padding on very small screens */
+  }
+
+  h3.degree-section-title {
+    font-size: 1.3rem;
+  }
+
+  .form-header {
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .university-logo {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .university-info {
+    text-align: center;
+  }
+
+  .form-progress {
+    justify-content: flex-start; /* Align steps to start if they wrap to optimize space */
+    gap: 0.3rem; /* Even smaller gap for very small screens */
+    padding: 0 0.1rem; /* Very small padding on form-progress itself */
+  }
+
+  .step {
+    padding: 0; /* Minimal padding */
+    flex-basis: 49%; /* Adjusted for 2 items per row, almost 50% */
+  }
+
+  .step-name {
+    font-size: 0.6rem; /* Extremely small font for very small screens */
+  }
+}
+
+/* Add new styles for horizontal form fields */
+.form-fields-row {
+  display: flex;
+  gap: 0.7rem; /* Reduced from 1.5rem */
+  margin-bottom: 1rem; /* Reduced from 2rem */
+}
+
+.form-fields-row .form-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Experience section specific styles */
+.total-experience {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.total-experience label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a2c47;
+}
+
+.readonly-field {
+  background-color: #f8f9fa !important;
+  cursor: not-allowed;
+  color: #495057 !important;
+  font-weight: 500;
+}
+
+/* Adjust the degree-fields-row for experience sections */
+.degree-fields-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.degree-fields-row .form-field {
+  flex: 1 1 18%; /* Adjusted to fit 5 items per row */
+  min-width: 150px;
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .degree-fields-row .form-field {
+    flex: 1 1 30%; /* 3 items per row on medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .degree-fields-row .form-field {
+    flex: 1 1 45%; /* 2 items per row on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .degree-fields-row .form-field {
+    flex: 1 1 100%; /* Stack items on mobile */
+  }
+}
+
+.step.clickable {
+  cursor: pointer;
+}
+.step.clickable:hover .step-number,
+.step.clickable:focus .step-number {
+  box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.15);
+  filter: brightness(1.1);
+}
+.step.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+} 
